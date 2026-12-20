@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Acre
+GenericName=Personal money tracker
+Comment=Track spending and profit, build presets, and plan ahead
+Exec=acre
+Icon=dev.acre.ledger
+Terminal=false
+Categories=Office;Finance;GTK;
+Keywords=money;finance;budget;ledger;spending;tax;
+StartupNotify=true
+StartupWMClass=dev.acre.ledger
