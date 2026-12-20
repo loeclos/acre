@@ -150,21 +150,6 @@ export function TransactionsPage({ snapshot, onAdd, onEditTransaction }: Transac
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h2 className="font-display text-[24px] leading-tight tracking-[-0.02em] sm:text-[27px]">
-            Every entry, in one place.
-          </h2>
-          <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-smoke">
-            Search by note, preset or category. Open any row to edit the amount, note or date.
-          </p>
-        </div>
-        <Button onClick={() => onAdd()} className="rounded-md">
-          <Plus className="size-4" />
-          New entry
-        </Button>
-      </div>
-
       {/* Toolbar */}
       <div className="rounded-lg border border-border bg-card p-3 shadow-card">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center">

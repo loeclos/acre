@@ -185,15 +185,7 @@ export function ForecastPage({ snapshot, onAdd }: ForecastPageProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h2 className="font-display text-[24px] leading-tight tracking-[-0.02em] sm:text-[27px]">
-            See where your balance is heading.
-          </h2>
-          <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-smoke">
-            Project your balance from a few simple assumptions, then test what a recurring spend or profit does to the picture.
-          </p>
-        </div>
+      <div className="flex justify-end">
         <Button variant="outline" onClick={applyLedgerAverages} className="rounded-md">
           <RotateCcw className="size-4" />
           Use ledger averages

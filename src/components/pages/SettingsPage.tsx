@@ -121,15 +121,6 @@ export function SettingsPage({ snapshot }: SettingsPageProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      <div>
-        <h2 className="font-display text-[24px] leading-tight tracking-[-0.02em] sm:text-[27px]">
-          Make Acre yours.
-        </h2>
-        <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-smoke">
-          Set how your name, currency and budget appear. Everything lives on this device — no account, no cloud, no telemetry.
-        </p>
-      </div>
-
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
         {/* Profile form */}
         <Card className="xl:col-span-7">
