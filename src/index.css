@@ -1,0 +1,249 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@font-face {
+  font-family: "General Sans";
+  src: url("./assets/fonts/GeneralSans-Medium.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Switzer";
+  src: url("./assets/fonts/Switzer-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@theme inline {
+  --font-sans: "Switzer", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "General Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "General Sans", "Helvetica Neue", Arial, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Acre palette: berry #A13D63, yellow #F1D302, teal #62BBC1, black, white. */
+  --color-ink: #000000;
+  --color-ink-soft: #1c1c1c;
+  --color-ink-line: #2e2e2e;
+  --color-fog: #ffffff;
+  --color-mist: #f4f4f4;
+  --color-line: #e4e4e4;
+  --color-smoke: #666666;
+  --color-berry: #a13d63;
+  --color-berry-soft: #f6e7ec;
+  --color-berry-ink: #7a2746;
+  --color-sun: #f1d302;
+  --color-sun-soft: #fbf5cc;
+  --color-sun-ink: #5c5000;
+  --color-sea: #62bbc1;
+  --color-sea-soft: #e4f4f5;
+  --color-sea-ink: #1f5f64;
+  --color-sea-deep: #2f848b;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.625rem;
+  --radius-2xl: 0.75rem;
+  --radius-3xl: 0.875rem;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.04);
+  --shadow-lift: 0 14px 34px -18px rgb(0 0 0 / 0.3);
+}
+
+:root {
+  color-scheme: light;
+
+  --radius: 0.375rem;
+
+  --background: #ffffff;
+  --foreground: #000000;
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --popover: #ffffff;
+  --popover-foreground: #000000;
+
+  --primary: #000000;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f4f4;
+  --secondary-foreground: #000000;
+  --muted: #f4f4f4;
+  --muted-foreground: #666666;
+  --accent: #f1d302;
+  --accent-foreground: #000000;
+  --destructive: #a13d63;
+  --destructive-foreground: #ffffff;
+  --border: #e4e4e4;
+  --input: #d4d4d4;
+  --ring: #a13d63;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    background: #ffffff;
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    min-width: 320px;
+    min-height: 100dvh;
+    font-weight: 400;
+    letter-spacing: 0;
+    overscroll-behavior: none;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  ::selection {
+    background: #f1d302;
+    color: #000000;
+  }
+
+  input[type="date"] {
+    color-scheme: light;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 0.55;
+    cursor: pointer;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #cfcfcf;
+    border-radius: 2px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #a3a3a3;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+}
+
+/* Headings and UI numbers use General Sans Medium; body copy uses Switzer Regular. */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.015em;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Centering comes from Tailwind's translate utilities; this only handles the entrance. */
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.page-enter {
+  animation: page-in 280ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.overlay-in {
+  animation: overlay-in 160ms ease-out both;
+}
+
+.dialog-in {
+  animation: dialog-in 180ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.sheet-in {
+  animation: sheet-in 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
