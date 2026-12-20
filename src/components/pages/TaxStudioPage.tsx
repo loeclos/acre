@@ -99,15 +99,7 @@ export function TaxStudioPage({ snapshot }: TaxStudioPageProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h2 className="font-display text-[24px] leading-tight tracking-[-0.02em] sm:text-[27px]">
-            Know what to set aside.
-          </h2>
-          <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-smoke">
-            Estimate income tax from an annual profit figure, see which brackets do the work, and calculate tax on a single amount.
-          </p>
-        </div>
+      <div className="flex justify-end">
         <span className="font-display inline-flex items-center gap-2 rounded-md border border-line bg-white px-2.5 py-1 text-[11px] text-smoke">
           <Info className="size-3.5 text-berry" />
           Estimates only · not tax advice

@@ -64,19 +64,6 @@ export function GoalsPage({ snapshot, onAddGoal, onEditGoal }: GoalsPageProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h2 className="font-display text-[24px] leading-tight tracking-[-0.02em] sm:text-[27px]">Turn profit into something real.</h2>
-          <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-smoke">
-            Give each goal a share of your profit. Every time you log profit, Acre calculates how much is earmarked for it and how close you are to the target.
-          </p>
-        </div>
-        <Button onClick={onAddGoal} className="rounded-md">
-          <Plus className="size-4" />
-          New goal
-        </Button>
-      </div>
-
       {goals.length === 0 ? (
         <EmptyState
           icon={Target}

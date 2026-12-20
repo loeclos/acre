@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { CalendarDays, Menu, Plus } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -8,9 +9,10 @@ interface TopbarProps {
   page: PageId;
   onMenu: () => void;
   onAdd: () => void;
+  action?: ReactNode;
 }
 
-export function Topbar({ page, onMenu, onAdd }: TopbarProps) {
+export function Topbar({ page, onMenu, onAdd, action }: TopbarProps) {
   const meta = metaForPage(page);
 
   return (
@@ -35,12 +37,14 @@ export function Topbar({ page, onMenu, onAdd }: TopbarProps) {
           <CalendarDays className="size-4 text-berry" />
           {formatTopbarDate()}
         </div>
-        <Button onClick={onAdd} className="h-9 gap-2 rounded-md px-3.5">
-          <Plus className="size-4" strokeWidth={2.4} />
-          <span className="hidden sm:inline">Add entry</span>
-          <span className="sm:hidden">Add</span>
-          <kbd className="ml-1 hidden rounded-sm bg-white/15 px-1.5 py-0.5 font-mono text-[10px] text-white/75 md:inline">N</kbd>
-        </Button>
+        {action ?? (
+          <Button onClick={onAdd} className="h-9 gap-2 rounded-md px-3.5">
+            <Plus className="size-4" strokeWidth={2.4} />
+            <span className="hidden sm:inline">Add entry</span>
+            <span className="sm:hidden">Add</span>
+            <kbd className="ml-1 hidden rounded-sm bg-white/15 px-1.5 py-0.5 font-mono text-[10px] text-white/75 md:inline">N</kbd>
+          </Button>
+        )}
       </div>
     </header>
   );

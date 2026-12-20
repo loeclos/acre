@@ -99,19 +99,7 @@ export function InsightsPage({ snapshot, onAdd }: InsightsPageProps) {
     />
   );
 
-  const heading = (
-    <div className="flex flex-wrap items-end justify-between gap-3">
-      <div>
-        <h2 className="font-display text-[24px] leading-tight tracking-[-0.02em] sm:text-[27px]">
-          The numbers behind your money.
-        </h2>
-        <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-smoke">
-          Trends, habits and item-level stats for {range.label.toLowerCase()}.
-        </p>
-      </div>
-      {rangeSwitch}
-    </div>
-  );
+  const heading = <div className="flex justify-end">{rangeSwitch}</div>;
 
   if (transactions.length === 0) {
     return (

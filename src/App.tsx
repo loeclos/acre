@@ -1,5 +1,5 @@
 import * as React from "react";
-import { RotateCcw } from "lucide-react";
+import { Plus, RotateCcw } from "lucide-react";
 
 import { BrandMark } from "@/components/Brand";
 import { GoalDialog } from "@/components/GoalDialog";
@@ -174,6 +174,31 @@ function Shell() {
     setMobileNavOpen(false);
   };
 
+  const topbarActionClass = "h-9 gap-2 rounded-md px-3.5";
+  let topbarAction: React.ReactNode;
+  if (page === "transactions") {
+    topbarAction = (
+      <Button onClick={() => openAdd()} className={topbarActionClass}>
+        <Plus className="size-4" />
+        New entry
+      </Button>
+    );
+  } else if (page === "presets") {
+    topbarAction = (
+      <Button onClick={openAddPreset} className={topbarActionClass}>
+        <Plus className="size-4" />
+        New preset
+      </Button>
+    );
+  } else if (page === "goals") {
+    topbarAction = (
+      <Button onClick={openAddGoal} className={topbarActionClass}>
+        <Plus className="size-4" />
+        New goal
+      </Button>
+    );
+  }
+
   return (
     <div className="flex h-dvh overflow-hidden bg-fog text-foreground">
       <Sidebar snapshot={snapshot} page={page} onNavigate={handleNavigateFromSidebar} onAdd={handleAddFromSidebar} />
@@ -196,7 +221,7 @@ function Shell() {
       </Sheet>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <Topbar page={page} onMenu={() => setMobileNavOpen(true)} onAdd={() => openAdd()} />
+        <Topbar page={page} onMenu={() => setMobileNavOpen(true)} onAdd={() => openAdd()} action={topbarAction} />
         <main ref={mainRef} className="min-h-0 flex-1 overflow-y-auto">
           <React.Suspense fallback={<PageLoading />}>
             <div key={page} className="page-enter mx-auto w-full max-w-[1440px] px-4 pt-4 pb-10 sm:px-5 lg:px-6 lg:pt-5">

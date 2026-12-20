@@ -110,21 +110,6 @@ export function PresetsPage({ snapshot, onAddPreset, onEditPreset, onAddTransact
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h2 className="font-display text-[24px] leading-tight tracking-[-0.02em] sm:text-[27px]">
-            Your one-tap shortcuts.
-          </h2>
-          <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-smoke">
-            Pick a preset while adding an entry to fill in its category, amount and note — or log a fixed-amount preset straight from here.
-          </p>
-        </div>
-        <Button onClick={onAddPreset} className="rounded-md">
-          <Plus className="size-4" />
-          New preset
-        </Button>
-      </div>
-
       <Tabs value={tab} onValueChange={(value) => setTab(value as PresetTab)}>
         <TabsList className="bg-mist">
           <TabsTrigger value="all">
